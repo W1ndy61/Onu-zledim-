@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Zaman Sayacı</title>
+    <style>
+        :root {
+            --accent: #00d2ff; /* 2026 için daha fütüristik bir mavi tonu */
+            --bg: #0a0a0a;
+        }
+        body { 
+            font-family: 'Inter', -apple-system, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            background-color: var(--bg); 
+            color: white; 
+            text-align: center; 
+        }
+        #sayac { 
+            background: linear-gradient(145deg, #161616, #0f0f0f);
+            padding: 40px; 
+            border-radius: 30px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            border: 1px solid #222;
+        }
+        .bilgi { font-size: 1rem; color: #888; margin-bottom: 15px; letter-spacing: 1px; }
+        .vurgu { 
+            color: var(--accent); 
+            font-weight: 800; 
+            font-size: 2.5rem; 
+            font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+        }
+        .birim { font-size: 0.9rem; color: #555; margin-left: 5px; margin-right: 10px; font-weight: 400; }
+        @media (max-width: 480px) { .vurgu { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+    <div id="sayac">
+        <div id="durum-metni" class="bilgi">6 Nisan 2026'dan beri:</div>
+        <div id="zaman" class="vurgu">Hesaplanıyor...</div>
+    </div>
+
+    <script>
+        function ikiHane(n) { return n.toString().padStart(2, '0'); }
+
+        function guncelle() {
+            // HEDEF TARİH: 6 Nisan 2026, 19:10
+            const hedef = new Date(2026, 3, 6, 19, 10, 0); 
+            const simdi = new Date();
+            
+            // Farkın mutlak değerini alıyoruz (Geri mi ileri mi sayacağını anlamak için)
+            let fark = simdi - hedef;
+            const durumMetni = document.getElementById("durum-metni");
+
+            if (fark < 0) {
+                durumMetni.innerHTML = "6 Nisan 2026 (19:10) Tarihine Kalan:";
+                fark = Math.abs(fark);
+            } else {
+                durumMetni.innerHTML = "6 Nisan 2026 (19:10) Tarihinden Beri Geçen:";
+            }
+
+            const gun = Math.floor(fark / 86400000);
+            const saat = Math.floor((fark % 86400000) / 3600000);
+            const dakika = Math.floor((fark % 3600000) / 60000);
+            const saniye = Math.floor((fark % 60000) / 1000);
+
+            document.getElementById("zaman").innerHTML = 
+                `${gun}<span class="birim">GÜN</span>` + 
+                `${ikiHane(saat)}:${ikiHane(dakika)}:${ikiHane(saniye)}`;
+        }
+
+        setInterval(guncelle, 1000);
+        guncelle();
+    </script>
+</body>
+</html>
